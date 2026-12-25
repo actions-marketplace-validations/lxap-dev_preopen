@@ -1,6 +1,6 @@
 {
   "name": "preopen",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "See what a repository will run on your machine before you open it in VS Code, Cursor, Claude Code or npm.",
   "keywords": ["security", "supply-chain", "vscode", "claude-code", "cursor", "mcp", "npm", "cli", "devcontainer", "git-hooks"],
   "license": "MIT",

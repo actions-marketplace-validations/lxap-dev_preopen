@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-25)
+
+- New display name for the GitHub Action, because "preopen" is taken in the Marketplace
+
 ## 0.2.0 (2026-12-25)
 
 - GitHub Action with a report in the job summary

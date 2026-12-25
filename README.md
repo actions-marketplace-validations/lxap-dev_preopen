@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: lxap-dev/preopen@v0.2.0
+      - uses: lxap-dev/preopen@v0.2.1
 ```
 
 | Input | Default | What it does |
