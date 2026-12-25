@@ -2,7 +2,7 @@
 
 **See what a repo will run on your machine before you open it.**
 
-![preopen reporting two suspicious auto-run entries](docs/demo.svg)
+![preopen reporting two suspicious auto-run entries](https://raw.githubusercontent.com/lxap-dev/preopen/main/docs/demo.svg)
 
 Opening a folder can run code. VS Code tasks can start on folder open, Claude Code and Cursor hooks can start with a session, npm runs install scripts. In 2026 the [Shai-Hulud worm used exactly this](https://www.backslash.security/blog/shai-huluds-new-frontier/): it planted a `.vscode/tasks.json` and a `.claude/settings.json` that start malware when a developer opens the repo.
 
@@ -13,8 +13,8 @@ Opening a folder can run code. VS Code tasks can start on folder open, Claude Co
 You need [Node.js](https://nodejs.org) 18 or newer. There is nothing else to install and there are no dependencies.
 
 ```sh
-npx github:lxap-dev/preopen owner/repo      # check a GitHub repo before you clone it
-npx github:lxap-dev/preopen ./some-folder   # check a folder you already have
+npx @lxap-dev/preopen owner/repo      # check a GitHub repo before you clone it
+npx @lxap-dev/preopen ./some-folder   # check a folder you already have
 ```
 
 | Option | What it does |
@@ -77,4 +77,4 @@ An entry is **suspicious** if it downloads and runs code, hides a script in a to
 
 Know another file that runs by itself? [Open an issue](https://github.com/lxap-dev/preopen/issues) with a link to its documentation. Run the tests with `npm test`.
 
-[MIT](LICENSE) · made by [Lxap](https://github.com/lxap-dev)
+[MIT](https://github.com/lxap-dev/preopen/blob/main/LICENSE) · made by [Lxap](https://github.com/lxap-dev)
