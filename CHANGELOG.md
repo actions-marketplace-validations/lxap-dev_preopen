@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (2026-12-25)
+
+- GitHub Action with a report in the job summary
+
 ## 0.1.0 (2026-12-25)
 
 - Checks VS Code, Cursor, Claude Code, Gemini CLI, Codex, Copilot, MCP, dev container, npm, git, direnv, Husky, Python, Rust and node-gyp files

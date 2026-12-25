@@ -25,6 +25,33 @@ npx github:lxap-dev/preopen ./some-folder   # check a folder you already have
 
 Exit codes: `0` nothing suspicious, `1` suspicious, `2` error.
 
+## Use it in GitHub Actions
+
+Fails a pull request that adds a suspicious auto-run file, and lists everything that runs by itself in the job summary. Save this as `.github/workflows/preopen.yml`:
+
+```yaml
+name: preopen
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  preopen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lxap-dev/preopen@v0.2.0
+```
+
+| Input | Default | What it does |
+| :-- | :-- | :-- |
+| `path` | `.` | folder to check |
+| `strict` | `false` | `true` also fails for ordinary entries, such as a normal `postinstall` script |
+
+A pull request can also change this workflow file, so review changes in `.github/workflows` yourself.
+
 ## What it checks
 
 | When it would run | Files |

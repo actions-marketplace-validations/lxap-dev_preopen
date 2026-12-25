@@ -1,0 +1,16 @@
+name: preopen
+description: Finds files that run code when someone opens your repo in VS Code, Cursor, Claude Code or npm.
+author: Lxap
+branding:
+  icon: shield
+  color: red
+inputs:
+  path:
+    description: Folder to check
+    default: .
+  strict:
+    description: Set to true to fail for anything that runs by itself, not only suspicious entries
+    default: 'false'
+runs:
+  using: node24
+  main: action.js
