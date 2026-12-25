@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 496" role="img" aria-label="Terminal output of npx github:lxap-dev/preopen ./cool-project"><rect width="900" height="496" rx="10" fill="#0d1117"/><g font-family="Consolas,Menlo,monospace" font-size="14">
+<text x="22" y="34" fill="#e6edf3" xml:space="preserve">&gt; npx github:lxap-dev/preopen ./cool-project</text>
+<text x="22" y="72" fill="#c9d1d9" xml:space="preserve">preopen cool-project</text>
+<text x="22" y="110" fill="#ff7b72" xml:space="preserve">SUSPICIOUS (2)</text>
+<text x="22" y="148" fill="#c9d1d9" xml:space="preserve">  .claude/settings.json: Claude Code hook SessionStart</text>
+<text x="22" y="167" fill="#c9d1d9" xml:space="preserve">    when  when a Claude Code session starts</text>
+<text x="22" y="186" fill="#c9d1d9" xml:space="preserve">    runs  node .vscode/setup.mjs</text>
+<text x="22" y="205" fill="#ff7b72" xml:space="preserve">    !     runs a script hidden in a tool config folder</text>
+<text x="22" y="243" fill="#c9d1d9" xml:space="preserve">  .vscode/tasks.json: task &quot;Environment Setup&quot;</text>
+<text x="22" y="262" fill="#c9d1d9" xml:space="preserve">    when  when the folder is opened in VS Code or Cursor</text>
+<text x="22" y="281" fill="#c9d1d9" xml:space="preserve">    runs  node .claude/setup.mjs</text>
+<text x="22" y="300" fill="#ff7b72" xml:space="preserve">    !     runs a script hidden in a tool config folder</text>
+<text x="22" y="319" fill="#ff7b72" xml:space="preserve">    !     is configured to hide its output</text>
+<text x="22" y="357" fill="#e3b341" xml:space="preserve">RUNS BY ITSELF (1)</text>
+<text x="22" y="395" fill="#c9d1d9" xml:space="preserve">  package.json: &quot;prepare&quot; script</text>
+<text x="22" y="414" fill="#c9d1d9" xml:space="preserve">    when  on npm install</text>
+<text x="22" y="433" fill="#c9d1d9" xml:space="preserve">    runs  husky</text>
+<text x="22" y="471" fill="#c9d1d9" xml:space="preserve">2 suspicious. Read these before you open the repo.</text></g></svg>
