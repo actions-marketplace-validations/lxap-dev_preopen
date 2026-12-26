@@ -103,6 +103,15 @@ test('finds the branch in a link to a folder', async (t) => {
   await assert.rejects(openRepo({ owner: 'a', repo: 'b', path: 'other/src' }), /not found/);
 });
 
+test('the study page shows the numbers of its data', () => {
+  const html = fs.readFileSync(new URL('../site/top1000.html', import.meta.url), 'utf8'), rows = JSON.parse(fs.readFileSync(new URL('../site/top1000.json', import.meta.url), 'utf8'));
+  assert.ok(html.includes(`${rows.filter((r) => r[2]).length} of the ${rows.length} repos checked`));
+  for (const [id, label] of Object.entries({ install: 'install or build it', agent: 'start an AI agent', git: 'use git or the terminal', editor: 'open it in an editor', container: 'start the dev container' })) {
+    const n = rows.filter((r) => r[2].split(' ').includes(id)).length;
+    assert.ok(html.includes(`${label}</th><td><svg viewBox="0 0 162 20" preserveAspectRatio="none" aria-hidden="true"><rect width="${n}" height="20"/></svg><b>${n}</b>`), id);
+  }
+});
+
 test('the import map matches its hash in the content security policy', () => {
   const html = fs.readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
   const map = /<script type="importmap">(.*?)<\/script>/.exec(html)[1];

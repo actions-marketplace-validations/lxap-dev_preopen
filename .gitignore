@@ -1,2 +1,4 @@
 node_modules/
 *.tgz
+study/repos.json
+study/results.jsonl

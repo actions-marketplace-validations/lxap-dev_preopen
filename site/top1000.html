@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What the 1,000 most starred GitHub repos run by themselves</title>
+<meta name="description" content="224 of the 997 repos checked can start code by themselves. None starts a VS Code task when you open the folder, which is the trick the Shai-Hulud worm uses.">
+<meta property="og:title" content="What the 1,000 most starred GitHub repos run by themselves">
+<meta property="og:description" content="224 of 997 can start code by themselves. None uses the trick of the Shai-Hulud worm.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lxap-dev.github.io/preopen/top1000.html">
+<meta property="og:image" content="https://lxap-dev.github.io/preopen/site/og-top1000.png">
+<meta property="og:image:alt" content="224 of the 997 most starred GitHub repos checked run code by themselves">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0708">
+<link rel="canonical" href="https://lxap-dev.github.io/preopen/top1000.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a4e'/%3E%3Cpath d='M8 9l8 7-8 7M17 23h8' fill='none' stroke='%231a0504' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/style.css">
+<script type="module" src="site/top1000.js"></script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="./"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ff5a4e"/><path d="M8 9l8 7-8 7M17 23h8" fill="none" stroke="#1a0504" stroke-width="3.4"/></svg>preopen</a><nav><a href="./">Check a repo</a><a href="https://github.com/lxap-dev/preopen">GitHub</a></nav></header>
+<main class="wrap study">
+  <h1>What the 1,000 most starred GitHub repos run by themselves</h1>
+  <p class="lead">224 of the 997 repos checked can start code when you open them, install them or point an AI agent at them. In most cases that is a normal setup step.</p>
+
+  <h2>None of them uses the trick of the worm</h2>
+  <p>The Shai-Hulud worm adds a VS Code task that starts as soon as you open the folder. <strong>Not one of the 997 repos has such a task in its main folder.</strong> The only one found anywhere is in a subfolder of VS Code itself.</p>
+  <p>So if a repo you just cloned has a task with <code>"runOn": "folderOpen"</code>, treat it as a warning sign and read it first.</p>
+
+  <h2>What starts code</h2>
+  <p>Repos with at least one automatic entry in the main folder. A repo can appear in more than one row.</p>
+  <table class="bars">
+    <thead><tr><th scope="col">When you ...</th><th scope="col">Repos</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">install or build it</th><td><svg viewBox="0 0 162 20" preserveAspectRatio="none" aria-hidden="true"><rect width="162" height="20"/></svg><b>162</b></td></tr>
+      <tr><th scope="row">start an AI agent</th><td><svg viewBox="0 0 162 20" preserveAspectRatio="none" aria-hidden="true"><rect width="64" height="20"/></svg><b>64</b></td></tr>
+      <tr><th scope="row">use git or the terminal</th><td><svg viewBox="0 0 162 20" preserveAspectRatio="none" aria-hidden="true"><rect width="26" height="20"/></svg><b>26</b></td></tr>
+      <tr><th scope="row">open it in an editor</th><td><svg viewBox="0 0 162 20" preserveAspectRatio="none" aria-hidden="true"><rect width="12" height="20"/></svg><b>12</b></td></tr>
+      <tr><th scope="row">start the dev container</th><td><svg viewBox="0 0 162 20" preserveAspectRatio="none" aria-hidden="true"><rect width="9" height="20"/></svg><b>9</b></td></tr>
+    </tbody>
+  </table>
+
+  <h2>AI agents are already in second place</h2>
+  <p>64 repos bring entries for tools like Claude Code, Cursor or Codex. 42 have hooks, which are commands the agent runs at certain moments, and in 24 repos a hook runs when a session starts. 34 repos name MCP servers.</p>
+  <p>These tools usually ask whether you trust the folder first. After you say yes, hooks run without another question.</p>
+
+  <h2>npm install is still the biggest door</h2>
+  <p>162 repos run something on install. In 72 of them the script sets up Husky, which adds git hooks. <code>npm install --ignore-scripts</code> skips all of it.</p>
+
+  <h2>What looked suspicious</h2>
+  <p>preopen flagged 15 repos, and each entry was reviewed individually. None looked like an attack. 10 repos approve MCP servers in advance, 2 download an installer inside the dev container, and 3 have a file that could not be read automatically.</p>
+
+  <h2>Look up a repo</h2>
+  <form id="filter">
+    <label for="q">Name</label>
+    <input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="for example react">
+  </form>
+  <p id="count" role="status"></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Repos">
+    <table class="repos"><thead><tr><th scope="col">Repo</th><th scope="col">Stars</th><th scope="col">Can start code when you ...</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <p><button id="more" type="button" hidden>Show all</button></p>
+
+  <h2>How this was counted</h2>
+  <ul>
+    <li>The 1,000 most starred public repos on 26 December 2026, each at its newest commit on the default branch.</li>
+    <li>3 are missing because they were too large: oven-sh/bun, DefinitelyTyped/DefinitelyTyped and google/material-design-icons.</li>
+    <li>Only entries in the main folder count, because that is the folder people open. The section on suspicious entries covers all folders.</li>
+    <li>Dependencies were not checked. A repo without entries here is not proven to be safe.</li>
+    <li>Nothing from the repos was executed. The <a href="https://github.com/lxap-dev/preopen/tree/main/study">scripts</a> are public, so you can repeat it.</li>
+  </ul>
+</main>
+<footer class="wrap">Open source under MIT, made by <a href="https://github.com/lxap-dev">Lxap</a>. Found a mistake? <a href="https://github.com/lxap-dev/preopen/issues">Report it</a>.</footer>
+</body>
+</html>

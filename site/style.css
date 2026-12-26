@@ -94,3 +94,22 @@ footer { padding-block: 40px 48px; color: var(--soft); font-size: 1rem; }
   .report nav { position: static; }
   form button { flex: 1 1 100%; }
 }
+
+.study h1 { max-width: 20ch; margin-top: 40px; font-size: clamp(2.2rem, 5.6vw, 3.9rem); line-height: 1.03; }
+.study h2 { margin: 52px 0 8px; font-size: 1.6rem; line-height: 1.2; letter-spacing: -.01em; }
+.study > p, .study li { max-width: 68ch; }
+.study li { margin: 6px 0; }
+code { font: .92em var(--mono); }
+.study strong { color: var(--yellow); }
+.bars { width: min(760px, 100%); border-collapse: collapse; }
+.bars thead { color: var(--soft); }
+.bars th { width: 1%; padding: 9px 20px 9px 0; text-align: left; font-weight: 600; white-space: nowrap; }
+.bars td { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+.bars svg { flex: 1; min-width: 0; height: 20px; fill: var(--yellow); }
+.bars b { min-width: 3ch; text-align: right; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.repos { width: 100%; border-collapse: collapse; }
+.repos th, .repos td { padding: 10px 20px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.repos th { color: var(--soft); }
+.repos td:nth-child(2) { font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .bars th { white-space: normal; width: 44%; } .repos td:first-child { overflow-wrap: anywhere; min-width: 130px; } }

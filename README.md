@@ -10,6 +10,8 @@ Opening a folder can run code. VS Code tasks can start on folder open, Claude Co
 
 **[Check a repo in your browser](https://lxap-dev.github.io/preopen/)**, nothing to install.
 
+Study: [What the 1,000 most starred GitHub repos run by themselves](https://lxap-dev.github.io/preopen/top1000.html)
+
 ## Use it
 
 You need [Node.js](https://nodejs.org) 18 or newer. There is nothing else to install and there are no dependencies.

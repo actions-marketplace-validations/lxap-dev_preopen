@@ -5,17 +5,18 @@ import { parseJsonc } from './jsonc.js';
 const MAX_BYTES = 5 * 1024 * 1024;
 
 const SUSPICIOUS = [
-  [/\b(curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod)\b[^\n]*\|\s*(sudo\s+)?(ba|z|da|k)?(sh|iex|node|python3?|invoke-expression)\b/i, 'downloads code and runs it'],
+  [/\b(curl|wget|iwr|irm|invoke-webrequest|invoke-restmethod)(\.exe)?["']?[\s$(][^\n]*\|\s*(sudo\s+)?(ba|z|da|k)?(sh|iex|node|python3?|invoke-expression)\b/i, 'downloads code and runs it'],
   [/\b(ba|z)?sh\b[^\n]*(<\(|\$\()\s*(curl|wget)\b/i, 'downloads code and runs it'],
   [/\b(iex|invoke-expression)\b/i, 'runs a string as PowerShell code'],
   [/(^|\s)-(e|ec|enc|encodedcommand)\s+[A-Za-z0-9+/=]{16,}/i, 'runs an encoded PowerShell command'],
   [/base64\s+(-d|-D|--decode)\b/, 'decodes hidden base64 content'],
   [/\beval\s*\(\s*(atob|Buffer\.from|unescape)\b/, 'decodes and runs hidden code'],
   [/\/dev\/tcp\//, 'opens a raw network connection'],
-  [/\b(node|bun|deno|python3?|ba?sh|pwsh|powershell)\b[^\n]*[\s"'/]\.(vscode|claude|cursor|gemini|codex|idea)[\\/][^\s"']+\.(c|m)?[jt]s\b/i, 'runs a script hidden in a tool config folder'],
   [/\s{40,}\S/, 'pushes part of the command off screen with whitespace'],
   [/[\u200B-\u200F\u202A-\u202E\u2060-\u2069]/, 'contains invisible characters'],
 ];
+const INTERPRETER = /\b(node|bun|deno|python3?|ba?sh|pwsh|powershell)\b/i;
+const TOOL_FOLDER_SCRIPT = /[\s"'/]\.(vscode|claude|cursor|gemini|codex|idea)[\\/][^\s"']+\.(?:c|m)?[jt]s\b/gi;
 const OBFUSCATED = [
   [/_0x[a-f0-9]{4,}/, 'looks obfuscated'],
   [/\beval\s*\(\s*(atob|Buffer\.from|unescape)\b/, 'decodes and runs hidden code'],
@@ -63,6 +64,8 @@ export function scan(root, fs = nodeFs, path = nodePath) {
 
   function add(level, when, file, what, command = '', extra = []) {
     const inspected = inspectScripts(command);
+    // A tool that starts a script from its own folder is normal. Attacks hide the script in the folder of another tool.
+    if (INTERPRETER.test(command) && [...command.matchAll(TOOL_FOLDER_SCRIPT)].some(([, folder]) => !`/${file.toLowerCase()}`.includes(`/.${folder.toLowerCase()}/`))) extra = ['runs a script hidden in a tool config folder', ...extra];
     const reasons = [...SUSPICIOUS.filter(([p]) => p.test(command)).map(([, why]) => why), ...inspected.reasons, ...extra];
     findings.push({ level: reasons.length ? 'danger' : level, when, file, what, command, reasons: [...new Set(reasons)], scripts: [...new Set(inspected.scripts)] });
   }
@@ -206,7 +209,11 @@ export function scan(root, fs = nodeFs, path = nodePath) {
     if (typeof text !== 'string') return unreadable(text.problem);
     if (!jsonRule) return rule[1](file, text);
     let json;
-    try { json = parseJsonc(text); } catch { return unreadable('is not valid JSON'); }
+    try { json = parseJsonc(text); } catch {
+      // npm refuses such a file, so nothing in it can run. Test folders are full of them.
+      if (key.endsWith('package.json')) return add('note', 'on npm install, but only once the file is repaired', file, 'not valid JSON');
+      return unreadable('is not valid JSON');
+    }
     rule[1](file, json);
   }
 

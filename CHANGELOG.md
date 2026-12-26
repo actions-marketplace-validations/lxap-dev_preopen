@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Study: what the 1,000 most starred repos run by themselves
+- Fewer false alarms: a tool that starts a script from its own config folder, broken `package.json` files in test folders, and word lists that contain "curl"
+
 ## 0.3.0 (2026-12-26)
 
 - Website that checks a public GitHub repo in the browser, with the same scanner
