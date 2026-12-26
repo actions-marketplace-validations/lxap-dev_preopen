@@ -44,7 +44,7 @@ export function scan(root, fs = nodeFs, path = nodePath) {
 
   // Follow the script a command points at: the config usually looks harmless, the script does not.
   function inspectScripts(command) {
-    const reasons = [];
+    const reasons = [], scripts = [];
     for (const token of command.split(/[\s"'`;&|()=]+/)) {
       const rel = token.replace(/^\$\{?(CLAUDE_PROJECT_DIR|workspaceFolder|GEMINI_PROJECT_DIR)\}?[\\/]?/, '');
       if (!/[./\\]/.test(rel)) continue;
@@ -52,16 +52,19 @@ export function scan(root, fs = nodeFs, path = nodePath) {
       if (!file.startsWith(root + path.sep)) continue;
       const text = read(file);
       if (typeof text !== 'string') continue;
+      const name = path.relative(root, file).replaceAll('\\', '/');
+      scripts.push(name);
       for (const [pattern, why] of [...OBFUSCATED, ...SUSPICIOUS.slice(0, 2)]) {
-        if (pattern.test(text)) reasons.push(`${path.relative(root, file).replaceAll('\\', '/')} ${why}`);
+        if (pattern.test(text)) reasons.push(`${name} ${why}`);
       }
     }
-    return reasons;
+    return { reasons, scripts };
   }
 
   function add(level, when, file, what, command = '', extra = []) {
-    const reasons = [...SUSPICIOUS.filter(([p]) => p.test(command)).map(([, why]) => why), ...inspectScripts(command), ...extra];
-    findings.push({ level: reasons.length ? 'danger' : level, when, file, what, command, reasons: [...new Set(reasons)] });
+    const inspected = inspectScripts(command);
+    const reasons = [...SUSPICIOUS.filter(([p]) => p.test(command)).map(([, why]) => why), ...inspected.reasons, ...extra];
+    findings.push({ level: reasons.length ? 'danger' : level, when, file, what, command, reasons: [...new Set(reasons)], scripts: [...new Set(inspected.scripts)] });
   }
 
   function hooks(file, hooksObject, tool) {

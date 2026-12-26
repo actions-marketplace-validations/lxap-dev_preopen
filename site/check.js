@@ -2,7 +2,7 @@ import { scan } from '../src/scan.js';
 
 const ROOT = '/repo';
 const MAX_FILES = 2000;
-const PARALLEL = 12;
+const PARALLEL = 32;
 
 const failure = (code) => Object.assign(new Error(code), { code });
 
@@ -71,7 +71,7 @@ export async function check(tree, load, onProgress = () => {}) {
     const wanted = new Set();
     const { fs, path } = virtualRepo(tree, contents, wanted);
     const findings = scan(ROOT, fs, path);
-    if (!wanted.size) return { findings, files: contents.size };
+    if (!wanted.size) return { findings, files: contents.size, text: (path) => contents.get(path).toString() };
     if (contents.size + wanted.size > MAX_FILES) throw failure('TOO_LARGE');
     const queue = [...wanted], total = contents.size + queue.length;
     await Promise.all(Array.from({ length: PARALLEL }, async () => {

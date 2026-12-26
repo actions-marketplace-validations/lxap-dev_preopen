@@ -6,6 +6,7 @@
 - Follows VS Code tasks that start other tasks (`dependsOn`)
 - Reports VS Code tasks that run on other automatic events
 - Reports a config folder that is a link, also after a clone without link support
+- `--json` lists the repo files a command points at (`scripts`)
 - Hidden task output alone is no longer called suspicious
 
 ## 0.2.1 (2026-12-25)
