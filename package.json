@@ -1,6 +1,6 @@
 {
   "name": "@lxap-dev/preopen",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "See what a repository will run on your machine before you open it in VS Code, Cursor, Claude Code or npm.",
   "keywords": [
     "security",
@@ -16,6 +16,7 @@
   ],
   "license": "MIT",
   "author": "Lxap",
+  "homepage": "https://lxap-dev.github.io/preopen/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lxap-dev/preopen.git"

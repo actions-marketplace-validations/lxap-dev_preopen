@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-26)
 
 - Website that checks a public GitHub repo in the browser, with the same scanner
 - Follows VS Code tasks that start other tasks (`dependsOn`)
