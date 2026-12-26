@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The hash belongs to the import map below, test/site.test.js checks it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-9FWn/KFghn36q6f8MIcdWaoiaPc2hJiG11sVO1TUfDc='; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://raw.githubusercontent.com; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>preopen: see what a repo runs before you open it</title>
+<meta name="description" content="Enter a GitHub repo and see what it runs by itself when you open it in VS Code, Cursor, Claude Code or run npm install. Free, no account.">
+<meta property="og:title" content="What will this repo run when you open it?">
+<meta property="og:description" content="Check any public GitHub repo in your browser before you open it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a4e'/%3E%3Cpath d='M8 9l8 7-8 7M17 23h8' fill='none' stroke='%231a0504' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/style.css">
+<script type="importmap">{"imports":{"node:fs":"./site/node.js","node:path":"./site/node.js"}}</script>
+<script type="module" src="site/app.js"></script>
+</head>
+<body>
+<header class="wrap"><span>preopen</span><nav><a href="https://github.com/lxap-dev/preopen">GitHub</a></nav></header>
+<main class="wrap">
+  <h1>What will this repo run when you open it?</h1>
+  <p class="lead">Opening a folder in VS Code or starting an AI agent can run code from the repo. Check it here first.</p>
+  <form id="form">
+    <label for="repo">Public GitHub repo</label>
+    <input id="repo" name="repo" placeholder="owner/repo or link" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <button>Check</button>
+  </form>
+  <p class="try"><a href="#example">See what an attack looks like</a></p>
+  <p id="status" role="status"></p>
+  <div id="result"></div>
+  <noscript><p>This page needs JavaScript, because the check runs in your browser.</p></noscript>
+  <div class="about">
+    <h2>How it works</h2>
+    <p>Your browser gets the file list from GitHub, reads the files that can start something, and lists them. Nothing from the repo is executed. The same scanner runs in the command line version.</p>
+    <h2>Private repos, folders and CI</h2>
+    <p>Use the command line version. It needs Node.js and nothing else.</p>
+    <pre tabindex="0">npx @lxap-dev/preopen owner/repo</pre>
+    <p>There is also a <a href="https://github.com/lxap-dev/preopen#use-it-in-github-actions">GitHub Action</a> that checks every pull request.</p>
+  </div>
+</main>
+<footer class="wrap">No tracking, no cookies, no account. The page is hosted by GitHub, and your browser asks GitHub directly for the repo you enter. Open source under MIT, made by <a href="https://github.com/lxap-dev">Lxap</a>.</footer>
+</body>
+</html>

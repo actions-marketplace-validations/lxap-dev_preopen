@@ -1,5 +1,5 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import nodeFs from 'node:fs';
+import nodePath from 'node:path';
 import { parseJsonc } from './jsonc.js';
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -37,8 +37,8 @@ function commandText(value) {
   return '';
 }
 
-/** List everything in `root` that runs by itself. Reads files only, never executes anything. */
-export function scan(root) {
+/** List everything in `root` that runs by itself. Reads files only, never executes anything. The website passes its own fs and path. */
+export function scan(root, fs = nodeFs, path = nodePath) {
   root = path.resolve(root);
   const findings = [];
 
@@ -91,12 +91,25 @@ export function scan(root) {
   }
 
   function tasks(file, taskList) {
-    for (const task of list(taskList)) {
-      if (task?.runOptions?.runOn !== 'folderOpen') continue;
+    const nameOf = (task) => task?.label ?? task?.taskName;
+    // A task can start other tasks, so a harmless-looking one may lead to the real command.
+    function commands(task, seen) {
+      if (!isObject(task) || seen.has(task)) return [];
+      seen.add(task);
       const variants = [task, task.windows, task.linux, task.osx].filter((t) => t?.command || t?.script || t?.args);
-      const command = variants.map((t) => [commandText(t.command ?? t.script), commandText(t.args)].filter(Boolean).join(' ')).join(' || ');
-      const hidden = task.presentation?.reveal === 'never' || task.hide === true ? ['is configured to hide its output'] : [];
-      add('auto', 'when the folder is opened in VS Code or Cursor', file, `task "${task.label ?? task.taskName ?? 'unnamed'}"`, command, hidden);
+      const own = variants.map((t) => [commandText(t.command ?? (t.script && `npm run ${commandText(t.script)}`)), commandText(t.args)].filter(Boolean).join(' '));
+      const started = [task.dependsOn ?? []].flat().flatMap((name) => {
+        const found = list(taskList).filter((t) => typeof name === 'string' && nameOf(t) === name);
+        return found.length ? found.flatMap((t) => commands(t, seen)) : [`task ${typeof name === 'string' ? `"${name}"` : JSON.stringify(name)}`];
+      });
+      return [...own, ...started];
+    }
+    for (const task of list(taskList)) {
+      const event = task?.runOptions?.runOn;
+      if (typeof event !== 'string' || event === 'default') continue;
+      const when = event === 'folderOpen' ? 'when the folder is opened in VS Code or Cursor' : `in VS Code on the event "${event}"`;
+      const hidden = task.presentation?.reveal === 'never' || task.hide === true ? ', output hidden' : '';
+      add('auto', when, file, `task "${nameOf(task) ?? 'unnamed'}"${hidden}`, [...new Set(commands(task, new Set()))].join(' || '));
     }
   }
 
@@ -208,8 +221,9 @@ export function scan(root) {
       const rel = dir ? `${dir}/${item.name}` : item.name;
       if (item.isDirectory()) {
         if (item.name !== 'node_modules' && (!gitInternals || item.name.toLowerCase() === 'hooks')) pending.push(rel);
-      } else if (item.isSymbolicLink() && /^\.(vscode|claude|cursor|gemini|codex|devcontainer)$/i.test(item.name)) {
-        add('danger', 'unknown', rel, 'could not be checked', '', ['config folder is a symbolic link, look at it by hand']);
+      } else if (/^\.(vscode|claude|cursor|gemini|codex|devcontainer)$/i.test(item.name)) {
+        // A clone without link support turns a linked folder into a small file.
+        add('danger', 'unknown', rel, 'could not be checked', '', ['config folder is a link or a file, look at it by hand']);
       } else check(rel);
     }
   }

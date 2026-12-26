@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { clean } from '../src/clean.js';
 import { scan } from '../src/scan.js';
 
 const HELP = `preopen: see what a repo will run before you open it
@@ -19,8 +20,6 @@ const HELP = `preopen: see what a repo will run before you open it
 
 Exit codes: 0 nothing suspicious, 1 suspicious, 2 error. preopen never runs code from the repo.`;
 
-// Repo content is untrusted: escape codes could rewrite the terminal and hide a finding.
-const clean = (s) => s.replace(/[\x00-\x1f\x7f-\x9f\u200B-\u200F\u202A-\u202E\u2060-\u2069]+/g, (c) => (/^[\r\n\t]+$/.test(c) ? ' ' : '\uFFFD'));
 const color = (code, s) => (process.stdout.isTTY && !process.env.NO_COLOR ? `\x1b[${code}m${s}\x1b[0m` : s);
 const shorten = (s) => (s.length > 300 ? `${s.slice(0, 300)} ... (${s.length} characters)` : s);
 

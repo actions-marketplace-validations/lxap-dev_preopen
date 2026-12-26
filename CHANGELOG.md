@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Website that checks a public GitHub repo in the browser, with the same scanner
+- Follows VS Code tasks that start other tasks (`dependsOn`)
+- Reports VS Code tasks that run on other automatic events
+- Reports a config folder that is a link, also after a clone without link support
+- Hidden task output alone is no longer called suspicious
+
 ## 0.2.1 (2026-12-25)
 
 - New display name for the GitHub Action, because "preopen" is taken in the Marketplace

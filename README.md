@@ -8,6 +8,8 @@ Opening a folder can run code. VS Code tasks can start on folder open, Claude Co
 
 `preopen` lists every such entry in plain English and points out the suspicious ones. It only reads files and never runs code from the repo.
 
+**[Check a repo in your browser](https://lxap-dev.github.io/preopen/)**, nothing to install.
+
 ## Use it
 
 You need [Node.js](https://nodejs.org) 18 or newer. There is nothing else to install and there are no dependencies.
