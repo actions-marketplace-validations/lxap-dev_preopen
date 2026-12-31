@@ -16,7 +16,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - run: node --test
       - run: mkdir _site && cp -r site src _site/ && mv _site/site/*.html _site/
       - uses: actions/configure-pages@v6
